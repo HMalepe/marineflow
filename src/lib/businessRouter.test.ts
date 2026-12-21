@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildBusinessPickerText,
+  getLinkedBusinesses,
   isSwitchBusinessCommand,
   parseBusinessPickerChoice,
 } from './businessRouter.js';
@@ -37,5 +38,17 @@ describe('businessRouter picker', () => {
     expect(isSwitchBusinessCommand('switch')).toBe(true);
     expect(isSwitchBusinessCommand('Change Business')).toBe(true);
     expect(isSwitchBusinessCommand('hi')).toBe(false);
+  });
+
+  it('hides a linked business switched off via enabled: false, keeps the data otherwise intact', () => {
+    const linked = getLinkedBusinesses({
+      metadata: {
+        linkedBusinesses: [
+          { salonId: 'a', label: 'BontleEntle', subtitle: 'Hair & beauty salon', industryTemplate: 'salon' },
+          { salonId: 'b', label: 'Dr Marley', subtitle: 'Cannabis & wellness', industryTemplate: 'dispensary', enabled: false },
+        ],
+      },
+    });
+    expect(linked.map((b) => b.salonId)).toEqual(['a']);
   });
 });
