@@ -50,6 +50,7 @@ export function getLinkedBusinesses(
       const salonId = typeof r.salonId === 'string' ? r.salonId.trim() : '';
       const label = typeof r.label === 'string' ? r.label.trim() : '';
       if (!salonId || !label) return null;
+      if (r.enabled === false) return null; // switched off — data kept, just hidden from the picker
       return {
         salonId,
         label,

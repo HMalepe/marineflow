@@ -569,6 +569,7 @@ async function main() {
       label: 'Dr Marley',
       subtitle: 'Cannabis & wellness · delivery',
       industryTemplate: 'dispensary',
+      enabled: false, // switched off the picker; flip to true (or delete this line) to bring it back
     },
   ];
 
